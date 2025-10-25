@@ -1,0 +1,30 @@
+﻿
+namespace TASK_MVC_1.Models
+{
+    public class SampleDataDoctor
+    {
+        public List<Doctor> doctors;
+        public List<string> DepartmentImage;
+       
+        public SampleDataDoctor()
+        {
+            doctors = new List<Doctor>
+            {
+            new Doctor { Id = 1, Name = "Dr. John Smith", Specialization = "Cardiology", Img = "doctor1.jpg" },
+            new Doctor { Id = 2, Name = "Dr. Sarah Johnson", Specialization = "Pediatrics", Img = "doctor2.jpg" },
+            new Doctor { Id = 3, Name = "Dr. Emily Davis", Specialization = "Dermatology", Img = "doctor4.jpg" },
+            new Doctor { Id = 4, Name = "Dr. Michael Lee", Specialization = "Orthopedics", Img = "doctor3.jpg" },
+            new Doctor { Id = 5, Name = "Dr. William Clark", Specialization = "Neurology", Img = "doctor5.jpg" },
+            };
+            DepartmentImage = new List<string> {
+                 "departments-1.jpg","departments-2.jpg","departments-3.jpg","departments-4.jpg","departments-5.jpg"
+            };
+            
+        }
+
+        public static implicit operator List<object>(SampleDataDoctor v)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

@@ -1,0 +1,211 @@
+﻿@model dataModelVM
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero section light-background">
+
+            <img src="assets/img/hero-bg.jpg" alt="" data-aos="fade-in">
+
+            <div class="container position-relative">
+
+                <div class="welcome position-relative" data-aos="fade-down" data-aos-delay="100">
+                    <h2>WELCOME TO MEDILAB</h2>
+                    <p>We are team of talented designers making websites with Bootstrap</p>
+                </div><!-- End Welcome -->
+
+                <div class="content row gy-4">
+                    <div class="col-lg-4 d-flex align-items-stretch">
+                        <div class="why-box" data-aos="zoom-out" data-aos-delay="200">
+                            <h3>Why Choose Medilab?</h3>
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit
+                                Asperiores dolores sed et. Tenetur quia eos. Autem tempore quibusdam vel necessitatibus optio ad corporis.
+                            </p>
+                            <div class="text-center">
+                                <a href="#about" class="more-btn"><span>Learn More</span> <i class="bi bi-chevron-right"></i></a>
+                            </div>
+                        </div>
+                    </div><!-- End Why Box -->
+
+                    <div class="col-lg-8 d-flex align-items-stretch">
+                        <div class="d-flex flex-column justify-content-center">
+                            <div class="row gy-4">
+
+                                <div class="col-xl-4 d-flex align-items-stretch">
+                                    <div class="icon-box" data-aos="zoom-out" data-aos-delay="300">
+                                        <i class="bi bi-clipboard-data"></i>
+                                        <h4>Corporis voluptates officia eiusmod</h4>
+                                        <p>Consequuntur sunt aut quasi enim aliquam quae harum pariatur laboris nisi ut aliquip</p>
+                                    </div>
+                                </div><!-- End Icon Box -->
+
+                                <div class="col-xl-4 d-flex align-items-stretch">
+                                    <div class="icon-box" data-aos="zoom-out" data-aos-delay="400">
+                                        <i class="bi bi-gem"></i>
+                                        <h4>Ullamco laboris ladore pan</h4>
+                                        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt</p>
+                                    </div>
+                                </div><!-- End Icon Box -->
+
+                                <div class="col-xl-4 d-flex align-items-stretch">
+                                    <div class="icon-box" data-aos="zoom-out" data-aos-delay="500">
+                                        <i class="bi bi-inboxes"></i>
+                                        <h4>Labore consequatur incidid dolore</h4>
+                                        <p>Aut suscipit aut cum nemo deleniti aut omnis. Doloribus ut maiores omnis facere</p>
+                                    </div>
+                                </div><!-- End Icon Box -->
+
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- End  Content-->
+
+            </div>
+
+        </section><!-- /Hero Section -->
+        <!-- Departments Section -->
+        <section id="departments" class="departments section">
+
+            <!-- Section Title -->
+            <div class="container section-title" data-aos="fade-up">
+                <h2>Departments</h2>
+                <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+            </div><!-- End Section Title -->
+
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="row">
+                    <div class="col-lg-3">
+                        <ul class="nav nav-tabs flex-column">
+                    @foreach (var dep in Model.Doctors)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" onclick="loadDetails(@dep.Id)"  data-bs-toggle="tab" href="#tab-@dep.Id">
+                                         @dep.Specialization
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                    <div class="col-lg-9 mt-4 mt-lg-0">
+                        <div class="tab-content">
+                        <div class="tab-pane active show">
+                            <div class="row">
+                                <div class="col-lg-8 details order-2 order-lg-1">
+                                <div id="detailsArea" class="tab-pane fade" ></div>
+                                </div>
+                                <div id="imageArea" class="col-lg-4 text-center order-1 order-lg-2">    
+                                </div>
+                            </div>
+                        </div>
+                </div>
+                </div>
+
+            </div>
+
+        </section><!-- /Departments Section -->
+
+        <!-- Doctors Section -->
+        <section id="doctors" class="doctors section">
+
+            <!-- Section Title -->
+            <div class="container section-title" data-aos="fade-up">
+                <h2>Doctors</h2>
+                <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+            </div><!-- End Section Title -->
+            <!-- Filter Section -->
+            <section class="py-3 filter-bar">
+                <div class="container">
+                    <div class="row" style="background-color: rgba(var(--bs-light-rgb), var(--bs-bg-opacity)) !important;">
+                        <div class="col-12">
+                            <form>
+                                <div class="row">
+                                    <!-- Product Name -->
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control" placeholder="Product Name" name="Name" />
+                                    </div>
+                                    <!-- Category -->
+                                    <div class="col-md-2">
+                                <select placeholder="Product Name" name="specialization" class="form-control">
+                                            <option value="null">--Select Category--</option>
+                                            <option value="Cardiology">Cardiology</option>
+                                            <option value="Pediatrics">Pediatrics</option>
+                                            <option value="Dermatology">Dermatology</option>
+                                            <option value="Neurology">Neurology</option>
+                                        </select>
+                                    </div>
+                                    <!-- Submit Button -->
+                                    <div class="col-md-2">
+                                <button type="submit" class="btn btn-dark w-100" formaction="@Url.Action("Index", "Home")#doctors">Filter</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="container">
+
+                <div class="row gy-4">
+            @foreach (var item in Model.Doctors)
+            {
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-member d-flex align-items-start">
+                        <div class="pic"><img src="assets/img/doctors/@item.Img" class="img-fluid" alt=""></div>
+                        <div class="member-info">
+                            <h4>@item.Name</h4>
+                            <span>@item.Specialization</span>
+                            <p>Explicabo voluptatem mollitia et repellat qui dolorum quasi</p>
+                            <div class="social">
+                                <a href=""><i class="bi bi-twitter-x"></i></a>
+                                <a href=""><i class="bi bi-facebook"></i></a>
+                                <a href=""><i class="bi bi-instagram"></i></a>
+                                <a href=""> <i class="bi bi-linkedin"></i> </a>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- End Team Member -->
+            }  
+                </div>
+            </div>
+        <div class="row d-flex justify-content-center align-content-center section">
+            <nav aria-label="Page navigation example">
+                <ul style="display: flex; justify-content: center;" class="pagination">
+                    @if (ViewBag.currentPage > 1)
+                    {
+                    <li class="page-item"><a class="page-link  text-dark" href="@Url.Action("Index", "Home", new { page = ViewBag.currentPage - 1 })#doctors">Previous</a></li>
+                    }
+                    @for (var i = 1; i <= ViewBag.totalPages; i++)
+                    {
+                    <li class="page-item @(ViewBag.currentPage == i ? "active" : "")"><a class="page-link @(ViewBag.currentPage == i ? "bg-dark text-white border-dark" : "")  text-dark " href="@Url.Action("Index", "Home", new { page = i })#doctors">@i</a></li>
+                    }
+                    @if (ViewBag.currentPage < ViewBag.totalPages)
+                    {
+                    <li class="page-item"><a class="page-link  text-dark" href="@Url.Action("Index", "Home", new { page = ViewBag.currentPage + 1 })#doctors">Next</a></li>
+                    }
+                </ul>
+            </nav>
+        </div>
+        </section><!-- /Doctors Section -->
+
+@section scripts {
+    <script>
+        function loadDetails(id) {
+            console.log("Script is running!");   
+            console.log("The selected id is:", id);
+            $.get('@Url.Action("GetDepartmentDetails", "Home")', { id: id }, function (data) {
+                
+                console.log("Script is running! ",data.name);
+                $('#detailsArea').addClass('show active').html(`
+                    
+                    <h4>${data.name}</h4>
+                `);
+                $('#imageArea').addClass('show active').html(`
+
+                   <img src="@Url.Content("assets/img/${data.img}")" alt="" class="img-fluid">
+                `);
+            }).fail(function () {
+                $('#detailsArea').html('<p class="text-danger">No details found.</p>');
+            });
+        }
+    </script>
+}
